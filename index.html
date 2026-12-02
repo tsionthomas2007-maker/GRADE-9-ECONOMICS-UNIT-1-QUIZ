@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 Economics — Unit 1 Interactive Quiz</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp English and Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'system-ui', 'sans-serif'],
+            amharic: ['Noto Sans Ethiopic', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 font-extrabold text-lg">
+          E9
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Grade 9 Economics — Unit 1</h1>
+          <p class="text-xs text-slate-500">Introducing Economics • 40 Interactive Items</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Narrator Status + Teacher Dashboard Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btnToggleNarratorHeader" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition cursor-pointer"
+          title="Toggle British Female Auto-Narrator">
+          <svg id="headerSpeakerIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          </svg>
+          <span id="headerNarratorLabel">Auto-Read: ON</span>
+        </button>
+
+        <button id="btnOpenTeacher" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>Teacher Dashboard</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: WELCOME & IDENTIFICATION ==================== -->
+    <section id="viewWelcome" class="max-w-2xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 px-6 sm:px-8 py-8 text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold mb-4">
+            <span>FDRE Grade 9 Economics</span>
+            <span>•</span>
+            <span>Unit 1 Assessment</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Introducing Economics</h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Test your mastery of Unit 1 across 40 comprehensive multiple-choice items with instant irreversible feedback, bilingual English &amp; Amharic explanations, and a British female voice narrator.
+          </p>
+        </div>
+
+        <!-- Feature Badges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 px-6 sm:px-8 pt-6">
+          <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3 text-center">
+            <div class="text-indigo-600 font-extrabold text-lg">40</div>
+            <div class="text-xs text-slate-600 font-medium">Questions</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3 text-center">
+            <div class="text-emerald-600 font-extrabold text-lg">EN / አማ</div>
+            <div class="text-xs text-slate-600 font-medium">Bilingual Guide</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3 text-center">
+            <div class="text-violet-600 font-extrabold text-lg">UK Voice</div>
+            <div class="text-xs text-slate-600 font-medium">Female Narrator</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3 text-center">
+            <div class="text-amber-600 font-extrabold text-lg">Instant</div>
+            <div class="text-xs text-slate-600 font-medium">Locked Feedback</div>
+          </div>
+        </div>
+
+        <!-- Identification Form -->
+        <form id="startForm" class="p-6 sm:p-8 space-y-5" novalidate>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">Student Identification</h3>
+            <p class="text-xs text-slate-500">Please enter your details accurately. These will appear on your final score report and teacher dashboard.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="studentName" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Full Name <span class="text-rose-500">*</span>
+              </label>
+              <input id="studentName" type="text" required placeholder="e.g., Abebe Kebede"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+            </div>
+            <div>
+              <label for="studentId" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                ID Number <span class="text-rose-500">*</span>
+              </label>
+              <input id="studentId" type="text" required placeholder="e.g., G9-2026-041"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+            </div>
+          </div>
+
+          <!-- Inline Validation Message -->
+          <div id="startError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-medium text-rose-700"></div>
+
+          <!-- Rules Notice -->
+          <div class="rounded-2xl bg-amber-50 border border-amber-200/80 p-4 text-xs text-amber-900 space-y-1">
+            <p class="font-bold flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              Important Quiz Rules
+            </p>
+            <ul class="list-disc pl-5 space-y-0.5 text-amber-800">
+              <li>Once you click an option, your choice is <strong>irreversible</strong> and immediately graded.</li>
+              <li>You may use <strong>Skip / Jump Next</strong> or <strong>Back</strong> to navigate and return to skipped questions before submitting.</li>
+              <li>Upon submission, you can email your score report directly to your teacher (<strong>mesayferedegn2@gmail.com</strong>).</li>
+            </ul>
+          </div>
+
+          <!-- Start Button -->
+          <button id="btnStartQuiz" type="submit"
+            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
+            <span>Start Quiz Now</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE QUIZ INTERFACE ==================== -->
+    <section id="viewQuiz" class="hidden space-y-5">
+
+      <!-- Student Strip + Progress Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs" id="studentInitials">ST</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900" id="displayStudentName">Student Name</div>
+              <div class="text-xs text-slate-500">ID: <span id="displayStudentId" class="font-medium text-slate-700">---</span></div>
+            </div>
+          </div>
+
+          <!-- Live Stats -->
+          <div class="flex items-center gap-2 sm:gap-3 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Answered: <span id="statAnswered">0</span>/40</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">Correct: <span id="statCorrect">0</span></span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">Wrong: <span id="statWrong">0</span></span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-600 rounded-full transition-all duration-300" style="width: 2.5%"></div>
+        </div>
+      </div>
+
+      <!-- Dedicated British Female Narrator Bar -->
+      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-3.5 sm:p-4 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="narratorPulse" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center border border-white/15 shrink-0">
+            <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold tracking-wide uppercase text-indigo-200">Dedicated British Female Narrator</div>
+            <div id="voiceNameDisplay" class="text-xs text-slate-300">Detecting British English female voice...</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnReadQuestion" type="button"
+            class="px-3 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+            <span>Read Item</span>
+          </button>
+          <button id="btnReadExplanation" type="button"
+            class="hidden px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+            <span>Read Explanation</span>
+          </button>
+          <button id="btnStopAudio" type="button"
+            class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition cursor-pointer">
+            Stop
+          </button>
+          <select id="speechRate" aria-label="Narrator speed"
+            class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-semibold focus:outline-none cursor-pointer">
+            <option value="0.85" class="text-slate-900">0.85x</option>
+            <option value="1" selected class="text-slate-900">1.0x</option>
+            <option value="1.15" class="text-slate-900">1.15x</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg shadow-slate-200/60 p-5 sm:p-8">
+        <!-- Question Meta -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span id="questionBadge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold">Question 1 of 40</span>
+            <span id="sectionBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">Section 1.1</span>
+          </div>
+          <span id="lockStatusBadge" class="text-xs font-semibold text-slate-400">Select one option (irreversible)</span>
+        </div>
+
+        <!-- Question Stem -->
+        <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6">
+          Loading question...
+        </h2>
+
+        <!-- Clickable Options Grid -->
+        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Dynamically populated clickable buttons A-D -->
+        </div>
+
+        <!-- Instant Feedback & Bilingual Explanation Box -->
+        <div id="feedbackBox" class="hidden mt-6 space-y-4">
+          <!-- Verdict Banner -->
+          <div id="verdictBanner" class="rounded-2xl p-4 flex items-start gap-3 border">
+            <div id="verdictIcon" class="shrink-0 mt-0.5"></div>
+            <div>
+              <div id="verdictTitle" class="font-bold text-sm sm:text-base"></div>
+              <div id="verdictSubtitle" class="text-xs sm:text-sm mt-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Detailed Explanations: English & Amharic -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- English Explanation -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-bold uppercase tracking-wider">English</span>
+                <span class="text-xs font-bold text-slate-700">Detailed Explanation</span>
+              </div>
+              <p id="explanationEn" class="text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+
+            <!-- Amharic Explanation -->
+            <div class="rounded-2xl bg-emerald-50/60 border border-emerald-200 p-4 font-amharic">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold">አማርኛ</span>
+                <span class="text-xs font-bold text-emerald-900">ዝርዝር ማብራሪያ</span>
+              </div>
+              <p id="explanationAm" class="text-sm text-slate-800 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="btnBack" type="button"
+            class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btnSkipNext" type="button"
+              class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-sm flex items-center gap-2 cursor-pointer">
+              <span id="btnSkipNextLabel">Skip / Jump Next</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+
+            <button id="btnSubmitQuiz" type="button"
+              class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-md shadow-emerald-200 flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+              <span>Submit Quiz</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Question Navigator Palette -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Question Navigator (Jump to any item)</h3>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-500">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Correct</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Wrong</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Skipped</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>Unvisited</span>
+          </div>
+        </div>
+        <div id="questionPalette" class="grid grid-cols-8 sm:grid-cols-10 md:grid-cols-20 gap-1.5">
+          <!-- Dynamically populated 1..40 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS & EMAIL SUBMISSION ==================== -->
+    <section id="viewResults" class="hidden space-y-6">
+      <!-- Score Hero Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/70 overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 px-6 sm:px-8 py-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1">Official Assessment Result</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold" id="resStudentName">Student Name</h2>
+            <p class="text-sm text-indigo-100 mt-1">
+              ID: <span id="resStudentId" class="font-semibold">---</span> • Submitted: <span id="resTimestamp">---</span>
+            </p>
+            <div id="resGradeBadge" class="inline-flex items-center gap-1.5 mt-3 px-3.5 py-1 rounded-full bg-white/20 text-sm font-bold">
+              Performance Level
+            </div>
+          </div>
+
+          <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl px-7 py-5 text-center shrink-0">
+            <div class="text-4xl sm:text-5xl font-extrabold" id="resPercent">0%</div>
+            <div class="text-sm font-semibold text-indigo-100 mt-1"><span id="resScore">0</span> / 40 Correct</div>
+          </div>
+        </div>
+
+        <!-- Breakdown Stats -->
+        <div class="grid grid-cols-3 gap-3 p-6 border-b border-slate-100">
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+            <div class="text-2xl font-extrabold text-emerald-700" id="resCorrectCount">0</div>
+            <div class="text-xs font-semibold text-emerald-800">Correct</div>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-center">
+            <div class="text-2xl font-extrabold text-rose-700" id="resWrongCount">0</div>
+            <div class="text-xs font-semibold text-rose-800">Incorrect</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-center">
+            <div class="text-2xl font-extrabold text-amber-700" id="resUnansweredCount">0</div>
+            <div class="text-xs font-semibold text-amber-800">Unanswered</div>
+          </div>
+        </div>
+
+        <!-- Email Submission to Teacher -->
+        <div class="p-6 sm:p-8 bg-slate-50/70 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Send Score Report to Teacher</h3>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Recipient: <span class="font-bold text-indigo-700">mesayferedegn2@gmail.com</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a id="btnSendEmail" href="#"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-200 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>Email Score to Teacher</span>
+              </a>
+
+              <button id="btnCopyReport" type="button"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span>Copy Report</span>
+              </button>
+
+              <button id="btnRetakeQuiz" type="button"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition cursor-pointer">
+                <span>New Student / Retake</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Item-by-Item Review -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Complete Answer Review (All 40 Items)</h3>
+            <p class="text-xs text-slate-500">Review every question with English and Amharic explanations.</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button type="button" data-filter="all" class="review-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer">All (40)</button>
+            <button type="button" data-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Missed</button>
+            <button type="button" data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Correct</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: TEACHER RESULTS DASHBOARD ==================== -->
+    <section id="viewTeacher" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/60 overflow-hidden">
+        <div class="bg-slate-900 text-white px-6 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">Instructor Portal</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Teacher Results Dashboard</h2>
+            <p class="text-xs text-slate-300 mt-1">All student quiz submissions saved on this device • Email target: mesayferedegn2@gmail.com</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnExportCsv" type="button"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer">
+              Export CSV
+            </button>
+            <button id="btnClearRecords" type="button"
+              class="px-4 py-2.5 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
+              Clear All Records
+            </button>
+            <button id="btnCloseTeacher" type="button"
+              class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition cursor-pointer">
+              Back to Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Class Summary KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 bg-slate-50 border-b border-slate-200">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold text-slate-500">Total Submissions</div>
+            <div id="dashTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold text-slate-500">Class Average</div>
+            <div id="dashAvgScore" class="text-2xl font-extrabold text-indigo-600 mt-1">0%</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold text-slate-500">Highest Score</div>
+            <div id="dashHighScore" class="text-2xl font-extrabold text-emerald-600 mt-1">0 / 40</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold text-slate-500">Pass Rate (≥ 50%)</div>
+            <div id="dashPassRate" class="text-2xl font-extrabold text-violet-600 mt-1">0%</div>
+          </div>
+        </div>
+
+        <!-- Submissions Table -->
+        <div class="p-6 overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3">#</th>
+                <th class="py-3 px-3">Full Name</th>
+                <th class="py-3 px-3">ID Number</th>
+                <th class="py-3 px-3">Score</th>
+                <th class="py-3 px-3">Percent</th>
+                <th class="py-3 px-3">Grade</th>
+                <th class="py-3 px-3">Date &amp; Time</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-100 text-sm">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+          <div id="teacherEmptyState" class="hidden py-12 text-center text-slate-500 text-sm">
+            No student submissions recorded yet. Once a student submits the quiz, their details and score will appear here automatically.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CUSTOM MODAL (NO alert/confirm) ==================== -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="modalCancel" type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="modalConfirm" type="button"
+          class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition cursor-pointer">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-5 text-center text-xs text-slate-400 border-t border-slate-200 bg-white mt-auto">
+    Grade 9 Economics (Unit 1: Introducing Economics) • Interactive Assessment System
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. COMPREHENSIVE 40-ITEM QUESTION BANK (VERIFIED AGAINST UNIT 1 DOCX)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        section: "1.1 Meaning of Economics",
+        question: 'The word "economics" originates from the ancient Greek word oikonomia, meaning:',
+        options: {
+          A: "household management",
+          B: "market exchange",
+          C: "wealth accumulation",
+          D: "public taxation"
+        },
+        answer: "A",
+        explanationEn: 'The term "economics" comes from the ancient Greek word "oikonomia," which literally translates to the management of a family or a household.',
+        explanationAm: '"ኢኮኖሚክስ" የሚለው ቃል "ኦይኮኖሚያ" (oikonomia) ከሚለው የጥንት የግሪክ ቃል የመጣ ሲሆን ትርጉሙም የቤተሰብ ወይም የቤት አስተዳደር ማለት ነው።'
+      },
+      {
+        id: 2,
+        section: "1.1 Meaning of Economics",
+        question: "In which ancient civilization was the subject of economics first studied?",
+        options: {
+          A: "Ancient China",
+          B: "Ancient Greece",
+          C: "Ancient Egypt",
+          D: "Ancient Rome"
+        },
+        answer: "B",
+        explanationEn: "Because the term economics derives from the ancient Greek word oikonomia, historical records reveal that the subject was first studied in Ancient Greece.",
+        explanationAm: 'ኢኮኖሚክስ የሚለው ቃል ከጥንት የግሪክ ቃል መምጣቱ እንደሚያሳየው፣ ይህ የትምህርት ዘርፍ ለመጀመሪያ ጊዜ የተጠናው በጥንቷ ግሪክ ነው።'
+      },
+      {
+        id: 3,
+        section: "1.1 Meaning of Economics",
+        question: "Economics is classified as a branch of:",
+        options: {
+          A: "social science",
+          B: "natural science",
+          C: "physical science",
+          D: "earth science"
+        },
+        answer: "A",
+        explanationEn: "Economics is a branch of the social sciences because it studies human behavior and how societies allocate scarce resources to satisfy unlimited needs.",
+        explanationAm: "ኢኮኖሚክስ የሰው ልጅን ባህሪ እና ማህበረሰብ ውስን ሀብቶችን እንዴት እንደሚያከፋፍል ስለሚያጠና የማህበራዊ ሳይንስ (social science) ዘርፍ ነው።"
+      },
+      {
+        id: 4,
+        section: "1.1 Meaning of Economics",
+        question: "Which of the following is NOT listed as a worldwide economic problem in Unit 1?",
+        options: {
+          A: "Unemployment",
+          B: "Urbanization",
+          C: "Inflation",
+          D: "Poverty"
+        },
+        answer: "B",
+        explanationEn: "Unit 1 specifically lists poverty, unemployment, inflation, recession, and population explosion as major worldwide economic problems—not urbanization.",
+        explanationAm: "በምዕራፍ 1 ውስጥ እንደ ዓለም አቀፍ የኢኮኖሚ ችግሮች የተዘረዘሩት ድህነት፣ ሥራ አጥነት፣ የዋጋ ግሽበት፣ የኢኮኖሚ ድቀት እና የሕዝብ ቁጥር መጨመር ሲሆኑ የከተሞች መስፋፋት (Urbanization) አልተጠቀሰም።"
+      },
+      {
+        id: 5,
+        section: "1.1 Meaning of Economics",
+        question: "Economics studies the efficient allocation of scarce resources to attain maximum fulfillment of:",
+        options: {
+          A: "tax revenues",
+          B: "firm profits",
+          C: "human needs",
+          D: "export quotas"
+        },
+        answer: "C",
+        explanationEn: "The core definition of economics focuses on efficiently allocating scarce productive resources in order to achieve the maximum possible fulfillment of unlimited human needs.",
+        explanationAm: "የኢኮኖሚክስ ዋና ዓላማ ውስን የሆኑ ሀብቶችን በብቃት በማከፋፈል ያልተገደቡ የሰው ልጅ ፍላጎቶችን (human needs) በከፍተኛ ደረጃ ማርካት ነው።"
+      },
+      {
+        id: 6,
+        section: "1.1 Meaning of Economics",
+        question: "Which statement is directly derived from the definition of economics?",
+        options: {
+          A: "Scarcity is temporary",
+          B: "Allocation is always equal",
+          C: "Resources are unlimited",
+          D: "Human needs are unlimited"
+        },
+        answer: "D",
+        explanationEn: "Four key statements are derived from the definition of economics: resources are scarce, economics studies resource allocation, allocation must be efficient, and human needs are unlimited.",
+        explanationAm: "ከኢኮኖሚክስ ትርጓሜ ከሚወጡ አራት ዋና ዋና ሀሳቦች መካከል አንዱ 'የሰው ልጅ ፍላጎቶች ያልተገደቡ ናቸው' (Human needs are unlimited) የሚለው ነው።"
+      },
+      {
+        id: 7,
+        section: "1.1 Meaning of Economics",
+        question: "As a science of choice, economics studies how people use limited productive resources such as land, labour, equipment, and:",
+        options: {
+          A: "free sunshine",
+          B: "technical knowledge",
+          C: "political authority",
+          D: "cultural habits"
+        },
+        answer: "B",
+        explanationEn: "Unit 1 explicitly identifies land, labour, equipment, and technical knowledge as examples of limited productive resources used to produce various commodities.",
+        explanationAm: "ኢኮኖሚክስ እንደ ምርጫ ሳይንስ ሰዎች እንደ መሬት፣ ጉልበት፣ መሣሪያዎች እና የቴክኒክ እውቀት (technical knowledge) ያሉ ውስን ሀብቶችን እንዴት እንደሚጠቀሙ ያጠናል።"
+      },
+      {
+        id: 8,
+        section: "1.1 Meaning of Economics",
+        question: "The definition of economics has evolved through areas including the wealth definition, welfare definition, and:",
+        options: {
+          A: "scarcity definition",
+          B: "money definition",
+          C: "trade definition",
+          D: "profit definition"
+        },
+        answer: "A",
+        explanationEn: "Economic theory has developed over time with evolving definitions, notably progressing through the wealth definition, the welfare definition, and the scarcity definition.",
+        explanationAm: "የኢኮኖሚክስ ትርጓሜ በጊዜ ሂደት እየተሻሻለ የመጣ ሲሆን በሀብት (wealth)፣ በደህንነት (welfare) እና በእጥረት (scarcity) ትርጓሜዎች ላይ ተመስርቷል።"
+      },
+      {
+        id: 9,
+        section: "1.1 Nature of Economics",
+        question: "Economics is considered a science because it produces a systematic body of knowledge that links:",
+        options: {
+          A: "buyers and sellers",
+          B: "rich and poor",
+          C: "causes and effects",
+          D: "art and skill"
+        },
+        answer: "C",
+        explanationEn: "Science produces a systematic and organised body of knowledge linking causes and effects ('what is'). Economics collects, classifies, analyses, and interprets facts to make predictions.",
+        explanationAm: "ሳይንስ መንስኤዎችን እና ውጤቶችን (causes and effects) የሚያገናኝ የተደራጀ እውቀት ያመነጫል፤ ኢኮኖሚክስም መረጃዎችን በሥርዓት ስለሚተነትን እንደ ሳይንስ ይቆጠራል።"
+      },
+      {
+        id: 10,
+        section: "1.1 Nature of Economics",
+        question: "Economics is considered an art because it provides principles and procedures for:",
+        options: {
+          A: "recording past events",
+          B: "solving economic problems",
+          C: "describing 'what is'",
+          D: "collecting raw facts"
+        },
+        answer: "B",
+        explanationEn: "Art refers to a practical technique or way of achieving something. Economics acts as an art when it provides principles and procedures to solve real problems like poverty, inflation, and unemployment.",
+        explanationAm: "ጥበብ (art) አንድን ነገር የመፈጸም ዘዴ ሲሆን፣ ኢኮኖሚክስም እንደ ድህነት፣ ሥራ አጥነት እና የዋጋ ግሽበት ያሉ የኢኮኖሚ ችግሮችን ለመፍታት መርሆዎችንና አሰራሮችን ስለሚሰጥ እንደ ጥበብ ይቆጠራል።"
+      },
+      {
+        id: 11,
+        section: "1.2 Branches of Economics",
+        question: "The foundation of modern economics rests on which two major branches?",
+        options: {
+          A: "Public and private",
+          B: "Micro and macroeconomics",
+          C: "Deductive and inductive",
+          D: "Positive and normative"
+        },
+        answer: "B",
+        explanationEn: "Although many specialized branches exist today, the foundation of modern economics rests on two major branches: microeconomics and macroeconomics.",
+        explanationAm: "ምንም እንኳን ብዙ አዳዲስ የኢኮኖሚክስ ዘርፎች ቢኖሩም፣ የዘመናዊ ኢኮኖሚክስ መሠረት በሁለቱ ዋና ዋና ቅርንጫፎች ማለትም በማይክሮ ኢኮኖሚክስ እና በማክሮ ኢኮኖሚክስ ላይ የተመሠረተ ነው።"
+      },
+      {
+        id: 12,
+        section: "1.2 Branches of Economics",
+        question: "Which branch of economics studies the behavior of individual households, firms, and specific markets?",
+        options: {
+          A: "Monetary economics",
+          B: "Welfare economics",
+          C: "Microeconomics",
+          D: "Macroeconomics"
+        },
+        answer: "C",
+        explanationEn: "Microeconomics focuses on the economic behavior of individual decision-making units such as households, firms, and specific markets or industries.",
+        explanationAm: "ማይክሮ ኢኮኖሚክስ የግለሰብ ቤተሰቦችን፣ የንግድ ድርጅቶችን እና የተወሰኑ ገበያዎችን የኢኮኖሚ ባህሪ እና መስተጋብር የሚያጠና ዘርፍ ነው።"
+      },
+      {
+        id: 13,
+        section: "1.2 Branches of Economics",
+        question: "The fundamental problem of microeconomics is resource allocation and:",
+        options: {
+          A: "full employment",
+          B: "price determination",
+          C: "general inflation",
+          D: "national output"
+        },
+        answer: "B",
+        explanationEn: "In microeconomics, the central problem is how scarce resources are allocated and how prices of individual commodities and factors of production are determined.",
+        explanationAm: "የማይክሮ ኢኮኖሚክስ መሠረታዊ ችግር የሀብት ክፍፍል (resource allocation) እና የዕቃዎችና የምርት ግብዓቶች ዋጋ አወሳሰን (price determination) ነው።"
+      },
+      {
+        id: 14,
+        section: "1.2 Branches of Economics",
+        question: "The fundamental problem of macroeconomics is associated with:",
+        options: {
+          A: "consumer equilibrium",
+          B: "full employment of resources",
+          C: "single-firm output",
+          D: "price of one good"
+        },
+        answer: "B",
+        explanationEn: "Macroeconomics deals with economy-wide aggregates, and its fundamental problem is achieving the full employment of economic resources and determining national income levels.",
+        explanationAm: "የማክሮ ኢኮኖሚክስ መሠረታዊ ችግር በአጠቃላይ ኢኮኖሚው ውስጥ የኢኮኖሚ ሀብቶችን ሙሉ በሙሉ ሥራ ላይ ማዋል (full employment of resources) ነው።"
+      },
+      {
+        id: 15,
+        section: "1.2 Branches of Economics",
+        question: "The main analytical tools of microeconomics are the demand and supply of:",
+        options: {
+          A: "particular commodities",
+          B: "the whole economy",
+          C: "national reserves",
+          D: "total labour force"
+        },
+        answer: "A",
+        explanationEn: "As summarized in Table 1.1 of Unit 1, the main analytical tools of microeconomics are the demand and supply of particular commodities and factors of production.",
+        explanationAm: "በምዕራፍ 1 ሠንጠረዥ 1.1 እንደተገለጸው፣ የማይክሮ ኢኮኖሚክስ ዋና የትንተና መሣሪያዎች የተወሰኑ ዕቃዎችና የምርት ግብዓቶች ፍላጎት እና አቅርቦት ናቸው።"
+      },
+      {
+        id: 16,
+        section: "1.2 Branches of Economics",
+        question: "Which analytical tools are mainly used in macroeconomics?",
+        options: {
+          A: "Aggregate demand & supply",
+          B: "Individual demand curves",
+          C: "Factor price lists",
+          D: "Single-firm cost curves"
+        },
+        answer: "A",
+        explanationEn: "Macroeconomics examines the entire economy using aggregate demand and aggregate supply of the economy as a whole as its main analytical tools.",
+        explanationAm: "ማክሮ ኢኮኖሚክስ አጠቃላይ ኢኮኖሚውን ለመተንተን በዋናነት የአጠቃላይ ፍላጎት እና የአጠቃላይ አቅርቦት (Aggregate demand and supply) መሣሪያዎችን ይጠቀማል።"
+      },
+      {
+        id: 17,
+        section: "1.2 Branches of Economics",
+        question: "Which of the following topics falls under the scope of macroeconomics?",
+        options: {
+          A: "Price of Teff",
+          B: "General price level",
+          C: "Saving of Chala",
+          D: "Income of Aberash"
+        },
+        answer: "B",
+        explanationEn: "The general price level of commodities across an entire country is a macroeconomic aggregate, whereas the price of Teff, saving of Chala, and income of Aberash are microeconomic examples.",
+        explanationAm: "የአጠቃላይ ዋጋ ደረጃ (General price level) በሀገር አቀፍ ደረጃ ስለሚታይ የማክሮ ኢኮኖሚክስ ርዕስ ነው፤ የጤፍ ዋጋ፣ የጫላ ቁጠባ እና የአበራሽ ገቢ ግን የማይክሮ ኢኮኖሚክስ ምሳሌዎች ናቸው።"
+      },
+      {
+        id: 18,
+        section: "1.2 Branches of Economics",
+        question: "Which of the following is an example of a microeconomic study?",
+        options: {
+          A: "Total investment",
+          B: "National income",
+          C: "GDP of Ethiopia",
+          D: "Price of oranges"
+        },
+        answer: "D",
+        explanationEn: "Studying the price of a single commodity like oranges falls under microeconomics, while total investment, national income, and Ethiopia's GDP are macroeconomic variables.",
+        explanationAm: "የአንድ የተወሰነ ዕቃ (ለምሳሌ የብርቱካን ዋጋ) ጥናት በማይክሮ ኢኮኖሚክስ ሥር ይወድቃል፤ አጠቃላይ ኢንቨስትመንት፣ ብሔራዊ ገቢ እና የኢትዮጵያ ጂዲፒ ግን የማክሮ ኢኮኖሚክስ ናቸው።"
+      },
+      {
+        id: 19,
+        section: "1.2 Branches of Economics",
+        question: "Microeconomics helps to solve the central problems of what, how, and:",
+        options: {
+          A: "where to borrow",
+          B: "for whom to produce",
+          C: "when to collect tax",
+          D: "how to hold votes"
+        },
+        answer: "B",
+        explanationEn: "Microeconomics directly addresses the three central allocation problems of any economy: what to produce, how to produce, and for whom to produce.",
+        explanationAm: "ማይክሮ ኢኮኖሚክስ ምን ይመረት፣ እንዴት ይመረት እና ለማን ይመረት (for whom to produce) የሚሉትን መሠረታዊ የኢኮኖሚ ጥያቄዎች ለመፍታት ይረዳል።"
+      },
+      {
+        id: 20,
+        section: "1.2 Branches of Economics",
+        question: "Which statement best describes the relationship between microeconomics and macroeconomics?",
+        options: {
+          A: "They are unrelated",
+          B: "They are identical",
+          C: "They are complementary",
+          D: "They are competing"
+        },
+        answer: "C",
+        explanationEn: "Unit 1 emphasizes that microeconomics and macroeconomics are complementary to each other; macroeconomics cannot be studied independently of microeconomics.",
+        explanationAm: "ማይክሮ ኢኮኖሚክስ እና ማክሮ ኢኮኖሚክስ እርስ በርስ የሚደጋገፉ (complementary) ናቸው፤ ማክሮ ኢኮኖሚክስን ከማይክሮ ኢኮኖሚክስ ነጥሎ ማጥናት አይቻልም።"
+      },
+      {
+        id: 21,
+        section: "1.3 Methods & Approaches",
+        question: "Valid generalisations about human behaviour that give a simplified picture of reality are called:",
+        options: {
+          A: "policies",
+          B: "markets",
+          C: "theories",
+          D: "budgets"
+        },
+        answer: "C",
+        explanationEn: "Like any science, economics establishes valid generalisations about aspects of human behaviour. These generalisations are called theories, and a theory is a simplified picture of reality.",
+        explanationAm: "ስለ ሰው ልጅ ባህሪ የሚደረጉ ትክክለኛ አጠቃላይ መደምደሚያዎች እና የእውነታው ቀለል ያለ ምስል ንድፈ-ሀሳቦች (theories) ይባላሉ።"
+      },
+      {
+        id: 22,
+        section: "1.3 Methods & Approaches",
+        question: "The deductive method of logical reasoning proceeds from:",
+        options: {
+          A: "general to particular",
+          B: "data to hypothesis",
+          C: "part to whole",
+          D: "particular to general"
+        },
+        answer: "A",
+        explanationEn: "The deductive method proceeds from general principles or statements to particular conclusions, which are then verified against observed facts.",
+        explanationAm: "የዲዳክቲቭ (deductive) ዘዴ ከአጠቃላይ መርሆዎች ወደ ዝርዝር ወይም የተወሰነ መደምደሚያ (general to particular) የሚሄድ የአመክንዮ ዘዴ ነው።"
+      },
+      {
+        id: 23,
+        section: "1.3 Methods & Approaches",
+        question: '"Man is mortal. Abebe is a man. Therefore, Abebe is mortal." This illustrates the:',
+        options: {
+          A: "normative approach",
+          B: "inductive method",
+          C: "empirical survey",
+          D: "deductive method"
+        },
+        answer: "D",
+        explanationEn: "Starting from the general statement 'Man is mortal' and concluding a specific fact about Abebe is the textbook illustration of the deductive method.",
+        explanationAm: '"ሰው ሟች ነው፤ አበበ ሰው ነው፤ ስለዚህ አበበ ሟች ነው" የሚለው ምሳሌ ከአጠቃላይ ሀሳብ ወደ ግለሰብ መደምደሚያ ስለሚሄድ የዲዳክቲቭ ዘዴን (deductive method) ያሳያል።'
+      },
+      {
+        id: 24,
+        section: "1.3 Methods & Approaches",
+        question: "Which method develops economic theories on the basis of observations, experiments, and collected data?",
+        options: {
+          A: "Deductive method",
+          B: "Normative method",
+          C: "Inductive method",
+          D: "Abstract method"
+        },
+        answer: "C",
+        explanationEn: "The inductive method moves from particular observations and comprehensive empirical data to form general hypotheses and economic theories.",
+        explanationAm: "የኢንዳክቲቭ (inductive) ዘዴ በምልከታ፣ በሙከራ እና በተሰበሰቡ መረጃዎች ላይ ተመስርቶ የኢኮኖሚ ንድፈ-ሀሳቦችን የሚያዳብር ዘዴ ነው።"
+      },
+      {
+        id: 25,
+        section: "1.3 Methods & Approaches",
+        question: "Observing that grain prices fall during harvest and generalising that higher supply lowers prices uses the:",
+        options: {
+          A: "normative approach",
+          B: "welfare approach",
+          C: "inductive method",
+          D: "deductive method"
+        },
+        answer: "C",
+        explanationEn: "Moving from a specific real-world observation (grain prices falling during harvest) to a general economic rule (an increase in supply lowers prices) is an example of the inductive method.",
+        explanationAm: "በመኸር ወቅት የእህል ዋጋ መቀነሱን በማየት 'የአቅርቦት መጨመር ዋጋን ይቀንሳል' ወደሚል አጠቃላይ ህግ መድረስ የኢንዳክቲቭ ዘዴ (inductive method) ምሳሌ ነው።"
+      },
+      {
+        id: 26,
+        section: "1.3 Methods & Approaches",
+        question: "How are the deductive and inductive methods related in economic reasoning?",
+        options: {
+          A: "Induction replaces deduction",
+          B: "They oppose each other",
+          C: "Deduction ignores facts",
+          D: "They complement each other"
+        },
+        answer: "D",
+        explanationEn: "Deductive and inductive methods are not competing methods; rather, they are complementary—each supports the other in building and verifying economic knowledge.",
+        explanationAm: "የዲዳክቲቭ እና የኢንዳክቲቭ ዘዴዎች ተቃራኒ ሳይሆኑ አንዱ ሌላውን የሚደግፍና የሚያሟላ (complement each other) የምርምር ዘዴዎች ናቸው።"
+      },
+      {
+        id: 27,
+        section: "1.3 Methods & Approaches",
+        question: "Positive economics analyzes facts to describe the world as it is and answers:",
+        options: {
+          A: "what is",
+          B: "what should be",
+          C: "what is desirable",
+          D: "what ought to be"
+        },
+        answer: "A",
+        explanationEn: "Positive economics deals objectively with facts and describes the world as it is, answering 'what is,' 'what was,' or 'what will be' without making value judgments.",
+        explanationAm: "ፖዘቲቭ ኢኮኖሚክስ እውነታዎችን በመተንተን ዓለምን እንዳለች ይገልጻል፤ እንዲሁም 'ምንድን ነው?' (what is) የሚለውን ጥያቄ ይመልሳል።"
+      },
+      {
+        id: 28,
+        section: "1.3 Methods & Approaches",
+        question: "Any disagreement over a positive economic statement can be resolved by:",
+        options: {
+          A: "value judgments",
+          B: "public voting",
+          C: "reference to facts",
+          D: "personal opinion"
+        },
+        answer: "C",
+        explanationEn: "Because positive statements are based on objective reality and real data, any disagreement about them can be tested and cleared up by referring to the facts.",
+        explanationAm: "ፖዘቲቭ አረፍተ ነገሮች በእውነተኛ መረጃ ላይ የተመሠረቱ ስለሆኑ፣ በእነሱ ላይ የሚፈጠር ማንኛውም አለመግባባት እውነታዎችንና መረጃዎችን በማጣቀስ (reference to facts) ይፈታል።"
+      },
+      {
+        id: 29,
+        section: "1.3 Methods & Approaches",
+        question: "Normative economics evaluates alternative economic outcomes based on:",
+        options: {
+          A: "verified facts",
+          B: "value judgments",
+          C: "observed statistics",
+          D: "historical records"
+        },
+        answer: "B",
+        explanationEn: "Normative economics asks 'what ought to be' or 'what should be' and evaluates the desirability of economic outcomes based on personal value judgments of good and bad.",
+        explanationAm: "ኖርማቲቭ ኢኮኖሚክስ 'ኢኮኖሚው ምን መሆን አለበት?' የሚለውን ጥያቄ የሚመለከት ሲሆን ውጤቶችን በግል እሴት ፍርድ (value judgments) ላይ ተመስርቶ ይገመግማል።"
+      },
+      {
+        id: 30,
+        section: "1.3 Methods & Approaches",
+        question: "Because normative statements cannot be proved or disproved by facts, disagreements are resolved through:",
+        options: {
+          A: "data checks",
+          B: "market prices",
+          C: "experiments",
+          D: "voting"
+        },
+        answer: "D",
+        explanationEn: "Since normative statements are matters of opinion and value judgment rather than testable facts, Unit 1 notes that disagreements on normative issues are resolved through voting.",
+        explanationAm: "ኖርማቲቭ አረፍተ ነገሮች የአስተያየት ጉዳይ ስለሆኑ በመረጃ ሊረጋገጡ አይችሉም፤ በመሆኑም በእነዚህ ጉዳዮች ላይ የሚፈጠር አለመግባባት በድምፅ አሰጣጥ (voting) ይፈታል።"
+      },
+      {
+        id: 31,
+        section: "1.3 Applied Statements",
+        question: "Which of the following is a positive economic statement?",
+        options: {
+          A: "Inflation is 12 percent",
+          B: "Poverty ought to end",
+          C: "Taxes should be lowered",
+          D: "Free markets are unfair"
+        },
+        answer: "A",
+        explanationEn: "'Inflation is 12 percent' is a factual statement that can be verified or falsified with statistical data. The other three express opinions or value judgments ('ought', 'should', 'unfair').",
+        explanationAm: "'የዋጋ ግሽበቱ 12 በመቶ ነው' የሚለው በመረጃ ሊረጋገጥ የሚችል እውነታ ስለሆነ ፖዘቲቭ አረፍተ ነገር ነው። ሌሎቹ ግን የግል አስተያየትን የሚገልጹ ኖርማቲቭ አረፍተ ነገሮች ናቸው።"
+      },
+      {
+        id: 32,
+        section: "1.3 Applied Statements",
+        question: "Which of the following is a normative economic statement?",
+        options: {
+          A: "Recessions raise joblessness",
+          B: "Prices affect demand",
+          C: "Schools are increasing",
+          D: "Poverty should be reduced"
+        },
+        answer: "D",
+        explanationEn: "'Poverty should be reduced' contains the prescriptive word 'should' and expresses a value judgment about what society ought to do, making it a normative statement.",
+        explanationAm: "'ድህነት መቀነስ አለበት' (Poverty should be reduced) የሚለው 'መሆን አለበት' የሚል የእሴት ፍርድ ስላለው ኖርማቲቭ አረፍተ ነገር ነው።"
+      },
+      {
+        id: 33,
+        section: "1.4 Decision-Making Units",
+        question: "In economics, the basic decision-making units of an economy are customarily called:",
+        options: {
+          A: "market forces",
+          B: "trade sectors",
+          C: "factor payments",
+          D: "economic agents"
+        },
+        answer: "D",
+        explanationEn: "The different sections of an economy that make economic decisions (households, firms, and government) are customarily described as economic agents.",
+        explanationAm: "በኢኮኖሚክስ ውስጥ የኢኮኖሚ ውሳኔ የሚሰጡ መሠረታዊ ክፍሎች በተለምዶ የኢኮኖሚ ወኪሎች (economic agents) ተብለው ይጠራሉ።"
+      },
+      {
+        id: 34,
+        section: "1.4 Decision-Making Units",
+        question: "Which of the following are the three basic decision-making units of an economy?",
+        options: {
+          A: "Banks, farms, schools",
+          B: "Workers, owners, voters",
+          C: "Households, firms, government",
+          D: "Buyers, sellers, brokers"
+        },
+        answer: "C",
+        explanationEn: "As presented in Section 1.4, every economy is composed of three basic decision-making units: households, business firms, and the government.",
+        explanationAm: "በክፍል 1.4 እንደተገለጸው የአንድ ኢኮኖሚ ሦስቱ መሠረታዊ ውሳኔ ሰጪ ክፍሎች ቤተሰቦች (Households)፣ የንግድ ድርጅቶች (firms) እና መንግሥት (government) ናቸው።"
+      },
+      {
+        id: 35,
+        section: "1.4 Decision-Making Units",
+        question: "Who are the chief owners of the factors of production (land, labour, capital, and entrepreneurship)?",
+        options: {
+          A: "Households",
+          B: "Foreign exporters",
+          C: "General government",
+          D: "Business firms"
+        },
+        answer: "A",
+        explanationEn: "Households are the chief owners of all four factors of production—land, labour, capital, and entrepreneurship—and supply factor services to firms.",
+        explanationAm: "የምርት ግብዓቶች (መሬት፣ ጉልበት፣ ካፒታል እና ሥራ ፈጠራ) ዋና ባለቤቶች ቤተሰቦች (Households) ናቸው።"
+      },
+      {
+        id: 36,
+        section: "1.4 Decision-Making Units",
+        question: "In return for selling factor services to producers, households receive income as:",
+        options: {
+          A: "sales, dues, rent, taxes",
+          B: "taxes, fines, fees, dues",
+          C: "grants, aid, loans, gifts",
+          D: "rent, wages, interest, profit"
+        },
+        answer: "D",
+        explanationEn: "When households supply land, labour, capital, and entrepreneurship to producers, they earn factor incomes in the form of rent, wages, interest, and profit respectively.",
+        explanationAm: "ቤተሰቦች የምርት ግብዓት አገልግሎቶችን ለአምራቾች በመሸጥ በምላሹ ኪራይ (rent)፣ ደመወዝ (wages)፣ ወለድ (interest) እና ትርፍ (profit) በገቢ መልክ ያገኛሉ።"
+      },
+      {
+        id: 37,
+        section: "1.4 Decision-Making Units",
+        question: "Households spend an enormous portion of their income on buying goods and services from:",
+        options: {
+          A: "judicial courts",
+          B: "foreign banks",
+          C: "producers",
+          D: "tax collectors"
+        },
+        answer: "C",
+        explanationEn: "Households spend a large share of their earned income on purchasing consumption goods and services from producers (business firms), while also saving part of it and paying taxes.",
+        explanationAm: "ቤተሰቦች ከፍተኛውን የገቢያቸውን ክፍል የሚያውሉት ከአምራቾች (producers) ዕቃዎችንና አገልግሎቶችን ለመግዛት ነው።"
+      },
+      {
+        id: 38,
+        section: "1.4 Decision-Making Units",
+        question: "Which of the following is a free public service provided by the general government?",
+        options: {
+          A: "Judicial and police services",
+          B: "Private retail goods",
+          C: "Commercial exports",
+          D: "Factory machinery"
+        },
+        answer: "A",
+        explanationEn: "The general government purchases goods and factor services to provide free public services such as police, judicial services, education, medical facilities, and sanitation.",
+        explanationAm: "መንግሥት ለሕዝብ በነፃ ከሚያቀርባቸው የጋራ አገልግሎቶች መካከል የፍትሕና የፖሊስ አገልግሎቶች (Judicial and police services)፣ ትምህርት እና ጤና ይገኙበታል።"
+      },
+      {
+        id: 39,
+        section: "1.4 Decision-Making Units",
+        question: "Business firms are the principal buyers of factors of production and consist of:",
+        options: {
+          A: "only private enterprises",
+          B: "only foreign firms",
+          C: "only state enterprises",
+          D: "private & public enterprises"
+        },
+        answer: "D",
+        explanationEn: "In economics, business firms (producers) hire factor services to produce commodities and encompass both private enterprises and government (public) enterprises.",
+        explanationAm: "የንግድ ድርጅቶች (አምራቾች) የምርት ግብዓቶች ዋና ገዢዎች ሲሆኑ የግል እና የመንግሥት የልማት ድርጅቶችን (private & public enterprises) ሁለቱንም ያካትታሉ።"
+      },
+      {
+        id: 40,
+        section: "1.4 Decision-Making Units",
+        question: "General government gets its income mainly from compulsory taxes levied on households and firms as:",
+        options: {
+          A: "rents and royalties",
+          B: "profits and dividends",
+          C: "loans and donations",
+          D: "direct and indirect taxes"
+        },
+        answer: "D",
+        explanationEn: "The general government raises revenue to finance public expenditures primarily through compulsory direct and indirect taxes levied on households and business firms.",
+        explanationAm: "መንግሥት የሕዝብ ወጪዎችን ለመሸፈን ዋናውን ገቢውን የሚያገኘው በቤተሰቦችና በንግድ ድርጅቶች ላይ ከሚጣሉ ቀጥተኛ እና ቀጥተኛ ያልሆኑ ግብሮች (direct and indirect taxes) ነው።"
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    const TEACHER_EMAIL = "mesayferedegn2@gmail.com";
+    const STORAGE_KEY = "g9_econ_unit1_submissions_v1";
+
+    const state = {
+      studentName: "",
+      studentId: "",
+      currentIndex: 0,
+      // answers[questionId] = selectedOptionLetter ('A'|'B'|'C'|'D')
+      answers: {},
+      // visited/skipped tracking
+      skipped: new Set(),
+      submitted: false,
+      lastViewBeforeTeacher: "viewWelcome",
+      autoRead: true,
+      britishVoice: null,
+      speechRate: 1.0,
+      latestSubmission: null
+    };
+
+    // =========================================================================
+    // 3. DEDICATED BRITISH FEMALE NARRATOR (WEB SPEECH API)
+    // =========================================================================
+    const synth = window.speechSynthesis;
+
+    function selectBritishFemaleVoice() {
+      if (!synth) return null;
+      const voices = synth.getVoices();
+      if (!voices || voices.length === 0) return null;
+
+      // Priority 1: Known high-quality British English female voices
+      const preferredNames = [
+        "google uk english female",
+        "microsoft sonia",
+        "microsoft libby",
+        "microsoft maisie",
+        "microsoft hazel",
+        "microsoft susan",
+        "martha",
+        "serena",
+        "kate",
+        "stephanie",
+        "fiona",
+        "amy",
+        "emma"
+      ];
+
+      for (const target of preferredNames) {
+        const match = voices.find(v =>
+          v.name.toLowerCase().includes(target) &&
+          (v.lang.toLowerCase().startsWith("en-gb") || v.lang.toLowerCase().startsWith("en_gb") || v.name.toLowerCase().includes("uk"))
+        );
+        if (match) return match;
+      }
+
+      // Priority 2: Any en-GB voice that explicitly mentions Female
+      const gbFemale = voices.find(v =>
+        (v.lang.toLowerCase().startsWith("en-gb") || v.lang.toLowerCase().startsWith("en_gb")) &&
+        /female|woman/i.test(v.name)
+      );
+      if (gbFemale) return gbFemale;
+
+      // Priority 3: Any en-GB voice (avoiding explicitly Male names if possible)
+      const gbNonMale = voices.find(v =>
+        (v.lang.toLowerCase().startsWith("en-gb") || v.lang.toLowerCase().startsWith("en_gb")) &&
+        !/male|daniel|george|ryan|arthur|oliver/i.test(v.name)
+      );
+      if (gbNonMale) return gbNonMale;
+
+      // Priority 4: Any en-GB voice
+      const anyGb = voices.find(v => v.lang.toLowerCase().startsWith("en-gb") || v.lang.toLowerCase().startsWith("en_gb"));
+      if (anyGb) return anyGb;
+
+      // Priority 5: Any English female voice
+      const enFemale = voices.find(v => v.lang.toLowerCase().startsWith("en") && /female|samantha|victoria|zira|aria|jenny/i.test(v.name));
+      if (enFemale) return enFemale;
+
+      return voices.find(v => v.lang.toLowerCase().startsWith("en")) || voices[0];
+    }
+
+    function initNarrator() {
+      const display = document.getElementById("voiceNameDisplay");
+      if (!synth) {
+        display.textContent = "Speech synthesis not supported in this browser.";
+        return;
+      }
+      const load = () => {
+        state.britishVoice = selectBritishFemaleVoice();
+        if (state.britishVoice) {
+          display.textContent = `Active Voice: ${state.britishVoice.name} (${state.britishVoice.lang})`;
+        } else {
+          display.textContent = "British English Female (en-GB default)";
+        }
+      };
+      load();
+      if (typeof synth.onvoiceschanged !== "undefined") {
+        synth.onvoiceschanged = load;
+      }
+    }
+
+    function stopSpeaking() {
+      if (synth) synth.cancel();
+      const pulse = document.getElementById("narratorPulse");
+      if (pulse) pulse.classList.remove("animate-pulse", "ring-2", "ring-indigo-400");
+    }
+
+    function speakText(text) {
+      if (!synth || !text) return;
+      stopSpeaking();
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        if (state.britishVoice) {
+          utter.voice = state.britishVoice;
+          utter.lang = state.britishVoice.lang;
+        } else {
+          utter.lang = "en-GB";
+        }
+        utter.rate = state.speechRate;
+        utter.pitch = 1.06; // Warm, clear female British tone
+
+        const pulse = document.getElementById("narratorPulse");
+        utter.onstart = () => {
+          if (pulse) pulse.classList.add("animate-pulse", "ring-2", "ring-indigo-400");
+        };
+        utter.onend = () => {
+          if (pulse) pulse.classList.remove("animate-pulse", "ring-2", "ring-indigo-400");
+        };
+        utter.onerror = () => {
+          if (pulse) pulse.classList.remove("animate-pulse", "ring-2", "ring-indigo-400");
+        };
+
+        synth.speak(utter);
+      } catch (err) {
+        console.error("Narrator error:", err);
+      }
+    }
+
+    function readCurrentQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const script = `Question ${q.id}. ${q.question} Option A: ${q.options.A}. Option B: ${q.options.B}. Option C: ${q.options.C}. Option D: ${q.options.D}.`;
+      speakText(script);
+    }
+
+    function readCurrentExplanation() {
+      const q = QUESTIONS[state.currentIndex];
+      const chosen = state.answers[q.id];
+      const prefix = chosen === q.answer
+        ? `Well done! Option ${q.answer}, ${q.options[q.answer]}, is correct.`
+        : `Not quite. The correct answer is Option ${q.answer}, ${q.options[q.answer]}.`;
+      speakText(`${prefix} ${q.explanationEn}`);
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS (TOASTS, MODALS, VIEWS)
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const colors = {
+        info: "bg-slate-900 text-white",
+        success: "bg-emerald-600 text-white",
+        error: "bg-rose-600 text-white",
+        warning: "bg-amber-600 text-white"
+      };
+      const el = document.createElement("div");
+      el.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold pointer-events-auto transition-all duration-300`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    let modalConfirmCallback = null;
+    function openModal(title, message, confirmLabel, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalConfirm").textContent = confirmLabel || "Confirm";
+      modalConfirmCallback = onConfirm;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+    function closeModal() {
+      document.getElementById("customModal").classList.add("hidden");
+      modalConfirmCallback = null;
+    }
+
+    function switchView(viewId) {
+      stopSpeaking();
+      const views = ["viewWelcome", "viewQuiz", "viewResults", "viewTeacher"];
+      views.forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== viewId);
+      });
+      if (viewId !== "viewTeacher") {
+        state.lastViewBeforeTeacher = viewId;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 5. QUIZ RENDERING & IRREVERSIBLE INSTANT FEEDBACK LOGIC
+    // =========================================================================
+    function updateLiveStats() {
+      const answeredIds = Object.keys(state.answers);
+      let correct = 0;
+      let wrong = 0;
+      for (const id of answeredIds) {
+        const q = QUESTIONS.find(item => item.id === Number(id));
+        if (q && state.answers[id] === q.answer) correct++;
+        else wrong++;
+      }
+      document.getElementById("statAnswered").textContent = answeredIds.length;
+      document.getElementById("statCorrect").textContent = correct;
+      document.getElementById("statWrong").textContent = wrong;
+
+      const pct = Math.round(((state.currentIndex + 1) / QUESTIONS.length) * 100);
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById("questionPalette");
+      palette.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+
+        const chosen = state.answers[q.id];
+        let cls = "h-8 rounded-lg text-xs font-bold transition cursor-pointer border ";
+        if (idx === state.currentIndex) {
+          cls += "ring-2 ring-indigo-500 ring-offset-1 ";
+        }
+
+        if (chosen) {
+          if (chosen === q.answer) {
+            cls += "bg-emerald-500 text-white border-emerald-600";
+          } else {
+            cls += "bg-rose-500 text-white border-rose-600";
+          }
+        } else if (state.skipped.has(q.id)) {
+          cls += "bg-amber-100 text-amber-800 border-amber-300";
+        } else {
+          cls += "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200";
+        }
+
+        btn.className = cls;
+        btn.title = `Jump to Question ${q.id}`;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderQuestion();
+        });
+        palette.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      stopSpeaking();
+      const q = QUESTIONS[state.currentIndex];
+      const chosen = state.answers[q.id];
+      const isAnswered = Boolean(chosen);
+
+      // Update headers & badges
+      document.getElementById("questionBadge").textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+      document.getElementById("sectionBadge").textContent = q.section;
+      document.getElementById("questionText").textContent = `${q.id}. ${q.question}`;
+
+      const lockBadge = document.getElementById("lockStatusBadge");
+      if (isAnswered) {
+        lockBadge.textContent = "Answer Locked (Irreversible)";
+        lockBadge.className = "text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200";
+      } else {
+        lockBadge.textContent = "Select one option (irreversible)";
+        lockBadge.className = "text-xs font-semibold text-slate-400";
+      }
+
+      // Render clickable option buttons
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      ["A", "B", "C", "D"].forEach(letter => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let baseCls = "group w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ";
+        let badgeCls = "w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 transition ";
+        let statusIcon = "";
+
+        if (!isAnswered) {
+          baseCls += "border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/40 cursor-pointer active:scale-[0.99]";
+          badgeCls += "bg-slate-100 text-slate-700 group-hover:bg-indigo-600 group-hover:text-white";
+        } else {
+          // Locked state with instant feedback highlighting
+          if (letter === q.answer) {
+            baseCls += "border-emerald-500 bg-emerald-50 text-emerald-950 shadow-sm cursor-not-allowed";
+            badgeCls += "bg-emerald-600 text-white";
+            statusIcon = `<span class="ml-auto text-emerald-600 shrink-0 font-bold text-xs flex items-center gap-1">✓ Correct</span>`;
+          } else if (letter === chosen && chosen !== q.answer) {
+            baseCls += "border-rose-500 bg-rose-50 text-rose-950 cursor-not-allowed";
+            badgeCls += "bg-rose-600 text-white";
+            statusIcon = `<span class="ml-auto text-rose-600 shrink-0 font-bold text-xs flex items-center gap-1">✗ Your Choice</span>`;
+          } else {
+            baseCls += "border-slate-100 bg-slate-50/70 text-slate-400 opacity-75 cursor-not-allowed";
+            badgeCls += "bg-slate-200 text-slate-500";
+          }
+        }
+
+        btn.className = baseCls;
+        btn.innerHTML = `
+          <span class="${badgeCls}">${letter}</span>
+          <span class="font-medium text-sm sm:text-base pt-0.5 leading-snug">${q.options[letter]}</span>
+          ${statusIcon}
+        `;
+
+        if (!isAnswered) {
+          btn.addEventListener("click", () => handleAnswerSelection(q, letter));
+        }
+
+        container.appendChild(btn);
+      });
+
+      // Render instant feedback & bilingual explanation if already answered
+      const feedbackBox = document.getElementById("feedbackBox");
+      const btnReadExp = document.getElementById("btnReadExplanation");
+      if (isAnswered) {
+        feedbackBox.classList.remove("hidden");
+        btnReadExp.classList.remove("hidden");
+
+        const isCorrect = chosen === q.answer;
+        const banner = document.getElementById("verdictBanner");
+        const icon = document.getElementById("verdictIcon");
+        const title = document.getElementById("verdictTitle");
+        const subtitle = document.getElementById("verdictSubtitle");
+
+        if (isCorrect) {
+          banner.className = "rounded-2xl p-4 flex items-start gap-3 border bg-emerald-50 border-emerald-300 text-emerald-900";
+          icon.innerHTML = `<div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">✓</div>`;
+          title.textContent = "Correct! Excellent work.";
+          subtitle.textContent = `You selected Option ${chosen}: "${q.options[chosen]}". Your answer is locked.`;
+        } else {
+          banner.className = "rounded-2xl p-4 flex items-start gap-3 border bg-rose-50 border-rose-300 text-rose-900";
+          icon.innerHTML = `<div class="w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center font-bold text-sm">✗</div>`;
+          title.textContent = `Incorrect — You chose Option ${chosen}.`;
+          subtitle.textContent = `The correct answer is Option ${q.answer}: "${q.options[q.answer]}". Your answer is locked.`;
+        }
+
+        document.getElementById("explanationEn").textContent = q.explanationEn;
+        document.getElementById("explanationAm").textContent = q.explanationAm;
+      } else {
+        feedbackBox.classList.add("hidden");
+        btnReadExp.classList.add("hidden");
+      }
+
+      // Update Back / Skip-Next button labels
+      document.getElementById("btnBack").disabled = state.currentIndex === 0;
+      const btnSkipNext = document.getElementById("btnSkipNext");
+      const btnSkipNextLabel = document.getElementById("btnSkipNextLabel");
+      if (state.currentIndex === QUESTIONS.length - 1) {
+        btnSkipNext.classList.add("hidden");
+      } else {
+        btnSkipNext.classList.remove("hidden");
+        btnSkipNextLabel.textContent = isAnswered ? "Next Question" : "Skip / Jump Next";
+      }
+
+      updateLiveStats();
+      renderPalette();
+
+      // Auto-read question with British Female Narrator if enabled and not yet answered
+      if (state.autoRead && !isAnswered) {
+        readCurrentQuestion();
+      }
+    }
+
+    function handleAnswerSelection(question, letter) {
+      // Irreversible lock: ignore if already answered
+      if (state.answers[question.id]) return;
+
+      state.answers[question.id] = letter;
+      state.skipped.delete(question.id);
+      renderQuestion();
+
+      if (state.autoRead) {
+        readCurrentExplanation();
+      }
+    }
+
+    // =========================================================================
+    // 6. SUBMISSION, AUTO-GRADING, STORAGE & EMAIL REPORT
+    // =========================================================================
+    function getGradeLabel(percent) {
+      if (percent >= 90) return { label: "A — Excellent", badge: "bg-emerald-500/25 text-white" };
+      if (percent >= 80) return { label: "B — Very Good", badge: "bg-teal-500/25 text-white" };
+      if (percent >= 70) return { label: "C — Good", badge: "bg-sky-500/25 text-white" };
+      if (percent >= 50) return { label: "D — Satisfactory", badge: "bg-amber-500/25 text-white" };
+      return { label: "F — Needs Improvement", badge: "bg-rose-500/30 text-white" };
+    }
+
+    function loadSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSubmission(record) {
+      try {
+        const list = loadSubmissions();
+        list.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.error("Failed to save submission:", e);
+      }
+    }
+
+    function buildEmailReportText(record) {
+      const missedList = QUESTIONS
+        .filter(q => state.answers[q.id] !== q.answer)
+        .map(q => `Q${q.id} (Chosen: ${state.answers[q.id] || "Skipped"}, Correct: ${q.answer})`)
+        .join(", ");
+
+      return [
+        "GRADE 9 ECONOMICS — UNIT 1 QUIZ SCORE REPORT",
+        "============================================",
+        `Student Full Name : ${record.name}`,
+        `Student ID Number : ${record.studentId}`,
+        `Submission Date   : ${record.timestamp}`,
+        `Final Score       : ${record.correct} / ${record.total} (${record.percent}%)`,
+        `Performance Grade : ${record.grade}`,
+        `Correct Answers   : ${record.correct}`,
+        `Incorrect Answers : ${record.wrong}`,
+        `Unanswered Items  : ${record.unanswered}`,
+        "--------------------------------------------",
+        missedList ? `Missed/Skipped Items: ${missedList}` : "Perfect Score! No missed items.",
+        "============================================"
+      ].join("\n");
+    }
+
+    function finalizeSubmission() {
+      stopSpeaking();
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      QUESTIONS.forEach(q => {
+        const chosen = state.answers[q.id];
+        if (!chosen) unanswered++;
+        else if (chosen === q.answer) correct++;
+        else wrong++;
+      });
+
+      const percent = Math.round((correct / QUESTIONS.length) * 100);
+      const gradeObj = getGradeLabel(percent);
+      const timestamp = new Date().toLocaleString();
+
+      const record = {
+        name: state.studentName,
+        studentId: state.studentId,
+        correct,
+        wrong,
+        unanswered,
+        total: QUESTIONS.length,
+        percent,
+        grade: gradeObj.label,
+        timestamp
+      };
+
+      state.submitted = true;
+      state.latestSubmission = record;
+      saveSubmission(record);
+
+      // Populate Results View
+      document.getElementById("resStudentName").textContent = record.name;
+      document.getElementById("resStudentId").textContent = record.studentId;
+      document.getElementById("resTimestamp").textContent = record.timestamp;
+      document.getElementById("resPercent").textContent = `${record.percent}%`;
+      document.getElementById("resScore").textContent = record.correct;
+      document.getElementById("resCorrectCount").textContent = record.correct;
+      document.getElementById("resWrongCount").textContent = record.wrong;
+      document.getElementById("resUnansweredCount").textContent = record.unanswered;
+
+      const gradeBadge = document.getElementById("resGradeBadge");
+      gradeBadge.textContent = record.grade;
+      gradeBadge.className = `inline-flex items-center gap-1.5 mt-3 px-3.5 py-1 rounded-full text-sm font-bold ${gradeObj.badge}`;
+
+      // Configure mailto link to mesayferedegn2@gmail.com
+      const subject = encodeURIComponent(`Grade 9 Economics Unit 1 Quiz Score - ${record.name} (${record.studentId}) - ${record.correct}/40`);
+      const body = encodeURIComponent(buildEmailReportText(record));
+      document.getElementById("btnSendEmail").href = `mailto:${TEACHER_EMAIL}?subject=${subject}&body=${body}`;
+
+      renderReviewList("all");
+      switchView("viewResults");
+      showToast("Quiz graded and saved to the Teacher Dashboard!", "success");
+
+      if (state.autoRead) {
+        speakText(`Congratulations ${record.name}. You have completed the Grade 9 Economics Unit 1 quiz with a score of ${record.correct} out of 40, which is ${record.percent} percent.`);
+      }
+    }
+
+    function renderReviewList(filter = "all") {
+      const container = document.getElementById("reviewList");
+      container.innerHTML = "";
+
+      const filtered = QUESTIONS.filter(q => {
+        const chosen = state.answers[q.id];
+        if (filter === "correct") return chosen === q.answer;
+        if (filter === "wrong") return chosen !== q.answer;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">No items match this filter.</div>`;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const chosen = state.answers[q.id];
+        const isCorrect = chosen === q.answer;
+        const card = document.createElement("div");
+        card.className = `rounded-2xl border p-4 sm:p-5 ${isCorrect ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30"}`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider ${isCorrect ? "text-emerald-700" : "text-rose-700"}">
+              Question ${q.id} • ${isCorrect ? "✓ Correct" : (chosen ? "✗ Incorrect" : "○ Unanswered")}
+            </span>
+            <span class="text-xs text-slate-500 font-medium">${q.section}</span>
+          </div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base mb-3">${q.question}</p>
+          <div class="flex flex-wrap gap-2 text-xs mb-3">
+            <span class="px-3 py-1.5 rounded-lg font-semibold ${isCorrect ? "bg-emerald-100 text-emerald-900" : "bg-rose-100 text-rose-900"}">
+              Your Answer: ${chosen ? `${chosen}. ${q.options[chosen]}` : "Not Answered"}
+            </span>
+            <span class="px-3 py-1.5 rounded-lg font-semibold bg-emerald-600 text-white">
+              Correct Answer: ${q.answer}. ${q.options[q.answer]}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+            <div class="bg-white rounded-xl p-3 border border-slate-200 text-slate-700">
+              <strong class="text-indigo-700 block mb-1">English Explanation:</strong>
+              ${q.explanationEn}
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-emerald-200 text-slate-800 font-amharic">
+              <strong class="text-emerald-700 block mb-1">የአማርኛ ማብራሪያ:</strong>
+              ${q.explanationAm}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 7. TEACHER RESULTS DASHBOARD
+    // =========================================================================
+    function renderTeacherDashboard() {
+      const records = loadSubmissions();
+      const tbody = document.getElementById("teacherTableBody");
+      const empty = document.getElementById("teacherEmptyState");
+      tbody.innerHTML = "";
+
+      document.getElementById("dashTotalStudents").textContent = records.length;
+
+      if (records.length === 0) {
+        document.getElementById("dashAvgScore").textContent = "0%";
+        document.getElementById("dashHighScore").textContent = "0 / 40";
+        document.getElementById("dashPassRate").textContent = "0%";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      const avg = Math.round(records.reduce((acc, r) => acc + r.percent, 0) / records.length);
+      const maxCorrect = Math.max(...records.map(r => r.correct));
+      const passCount = records.filter(r => r.percent >= 50).length;
+      const passRate = Math.round((passCount / records.length) * 100);
+
+      document.getElementById("dashAvgScore").textContent = `${avg}%`;
+      document.getElementById("dashHighScore").textContent = `${maxCorrect} / 40`;
+      document.getElementById("dashPassRate").textContent = `${passRate}%`;
+
+      records.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 transition";
+        const pillCls = r.percent >= 50 ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800";
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-semibold text-slate-500">${idx + 1}</td>
+          <td class="py-3 px-3 font-bold text-slate-900">${r.name}</td>
+          <td class="py-3 px-3 font-mono text-xs text-slate-700">${r.studentId}</td>
+          <td class="py-3 px-3 font-bold text-indigo-700">${r.correct} / ${r.total}</td>
+          <td class="py-3 px-3 font-bold">${r.percent}%</td>
+          <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${pillCls}">${r.grade}</span></td>
+          <td class="py-3 px-3 text-xs text-slate-500">${r.timestamp}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportDashboardCsv() {
+      const records = loadSubmissions();
+      if (records.length === 0) {
+        showToast("No records available to export.", "warning");
+        return;
+      }
+      const headers = ["Full Name", "ID Number", "Correct", "Wrong", "Unanswered", "Total", "Percent", "Grade", "Timestamp"];
+      const rows = records.map(r => [
+        `"${r.name.replace(/"/g, '""')}"`,
+        `"${r.studentId.replace(/"/g, '""')}"`,
+        r.correct, r.wrong, r.unanswered, r.total, `${r.percent}%`,
+        `"${r.grade}"`, `"${r.timestamp}"`
+      ].join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Grade9_Economics_Unit1_Results.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV results file exported!", "success");
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      initNarrator();
+
+      // Start Quiz Form
+      document.getElementById("startForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById("studentName").value.trim();
+        const idInput = document.getElementById("studentId").value.trim();
+        const errBox = document.getElementById("startError");
+
+        if (!nameInput || !idInput) {
+          errBox.textContent = "Please enter both your Full Name and ID Number before starting the quiz.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        errBox.classList.add("hidden");
+
+        state.studentName = nameInput;
+        state.studentId = idInput;
+        state.currentIndex = 0;
+        state.answers = {};
+        state.skipped = new Set();
+        state.submitted = false;
+
+        document.getElementById("displayStudentName").textContent = nameInput;
+        document.getElementById("displayStudentId").textContent = idInput;
+        const initials = nameInput.split(/\s+/).map(w => w[0]).join("").substring(0, 2).toUpperCase();
+        document.getElementById("studentInitials").textContent = initials || "ST";
+
+        switchView("viewQuiz");
+        renderQuestion();
+      });
+
+      // Back button
+      document.getElementById("btnBack").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      // Skip / Jump Next button
+      document.getElementById("btnSkipNext").addEventListener("click", () => {
+        const currentQ = QUESTIONS[state.currentIndex];
+        if (!state.answers[currentQ.id]) {
+          state.skipped.add(currentQ.id);
+        }
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          renderQuestion();
+        }
+      });
+
+      // Submit Quiz button
+      document.getElementById("btnSubmitQuiz").addEventListener("click", () => {
+        const answeredCount = Object.keys(state.answers).length;
+        const remaining = QUESTIONS.length - answeredCount;
+        if (remaining > 0) {
+          openModal(
+            "Submit Incomplete Quiz?",
+            `You have answered ${answeredCount} of ${QUESTIONS.length} questions (${remaining} skipped or unanswered). Unanswered items will be marked as incorrect. Do you want to submit now?`,
+            "Yes, Submit Quiz",
+            finalizeSubmission
+          );
+        } else {
+          openModal(
+            "Submit Final Quiz?",
+            "You have completed all 40 questions. Click confirm to generate your official score and email report.",
+            "Submit & Grade",
+            finalizeSubmission
+          );
+        }
+      });
+
+      // Narrator controls
+      document.getElementById("btnReadQuestion").addEventListener("click", readCurrentQuestion);
+      document.getElementById("btnReadExplanation").addEventListener("click", readCurrentExplanation);
+      document.getElementById("btnStopAudio").addEventListener("click", stopSpeaking);
+
+      document.getElementById("speechRate").addEventListener("change", (e) => {
+        state.speechRate = parseFloat(e.target.value) || 1.0;
+      });
+
+      document.getElementById("btnToggleNarratorHeader").addEventListener("click", () => {
+        state.autoRead = !state.autoRead;
+        document.getElementById("headerNarratorLabel").textContent = state.autoRead ? "Auto-Read: ON" : "Auto-Read: OFF";
+        if (!state.autoRead) stopSpeaking();
+        showToast(state.autoRead ? "British Female Auto-Narrator enabled." : "Auto-Narrator muted.", "info");
+      });
+
+      // Copy Report fallback (using document.execCommand for iFrame compatibility)
+      document.getElementById("btnCopyReport").addEventListener("click", () => {
+        if (!state.latestSubmission) return;
+        const text = `To: ${TEACHER_EMAIL}\n\n${buildEmailReportText(state.latestSubmission)}`;
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Score report copied! You can paste it into any email to mesayferedegn2@gmail.com.", "success");
+        } catch (err) {
+          showToast("Could not copy automatically. Please use the Email Score button.", "error");
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Retake / New Student
+      document.getElementById("btnRetakeQuiz").addEventListener("click", () => {
+        document.getElementById("studentName").value = "";
+        document.getElementById("studentId").value = "";
+        switchView("viewWelcome");
+      });
+
+      // Review Filter Buttons
+      document.querySelectorAll(".review-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".review-filter-btn").forEach(b => {
+            b.className = "review-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+          });
+          btn.className = "review-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer";
+          renderReviewList(btn.dataset.filter);
+        });
+      });
+
+      // Teacher Dashboard Navigation
+      document.getElementById("btnOpenTeacher").addEventListener("click", () => {
+        renderTeacherDashboard();
+        switchView("viewTeacher");
+      });
+      document.getElementById("btnCloseTeacher").addEventListener("click", () => {
+        switchView(state.lastViewBeforeTeacher || "viewWelcome");
+      });
+      document.getElementById("btnExportCsv").addEventListener("click", exportDashboardCsv);
+      document.getElementById("btnClearRecords").addEventListener("click", () => {
+        openModal(
+          "Clear All Teacher Dashboard Records?",
+          "This will permanently delete all saved student quiz submissions from this browser. Are you sure?",
+          "Clear Records",
+          () => {
+            localStorage.removeItem(STORAGE_KEY);
+            renderTeacherDashboard();
+            showToast("All records cleared from Teacher Dashboard.", "info");
+          }
+        );
+      });
+
+      // Modal Buttons
+      document.getElementById("modalCancel").addEventListener("click", closeModal);
+      document.getElementById("modalConfirm").addEventListener("click", () => {
+        const cb = modalConfirmCallback;
+        closeModal();
+        if (typeof cb === "function") cb();
+      });
+    });
+  </script>
+</body>
+</html>
